@@ -23,8 +23,8 @@ public partial class App : Application
                 DataContext = new MainViewModel(),
             };
         }
-
-        new ServerHost().startserver();
+        ServerHost ser = new ServerHost();
+        ser.startserver();
         base.OnFrameworkInitializationCompleted();
 
     }
