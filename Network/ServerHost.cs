@@ -20,8 +20,8 @@ namespace MobileServer.Network
     {
        public byte[]? readd;
        public byte[]? writed;
-       public NetworkStream stream;
-       public TcpClient client;
+       public NetworkStream stream = null!;
+       public TcpClient client = null!;
        public TcpListener ip;
        public bool testsoket;
        public int get;
@@ -32,18 +32,27 @@ namespace MobileServer.Network
             ip = new TcpListener(IPAddress.Loopback,5000);
             System.Console.WriteLine("starting server!");
             ip.Start();
-            System.Console.WriteLine("waiting for client!");
-            client = ip.AcceptTcpClient();
-            stream = client.GetStream();
-            System.Console.WriteLine("connected!");
         }
-       public async Task startserver()
+        public async Task MethodManager()
         {
-            getfile();
+            System.Console.WriteLine("waiting for client!");
+            while (true)
+            {
+                client = await ip.AcceptTcpClientAsync();
+                stream = client.GetStream();
+                System.Console.WriteLine("connected!");
+                await StartingServerMethods();
+                client.Close();
+            }
+            
+        }
+       public async Task StartingServerMethods()
+        {
             testsoket = true;
-           // Task reader = Task.Run(readdata);
-           // Task writer = Task.Run(writedata);
-           // await Task.WhenAny(reader,writer);
+            Task reader = Task.Run(readdata);
+            Task writer = Task.Run(writedata);
+            Task fileget = Task.Run(getfile);
+            await Task.WhenAny(reader,writer,fileget);
         }
         public void writedata()
         {
@@ -73,11 +82,10 @@ namespace MobileServer.Network
             System.Console.WriteLine("server is closed");
         }
         public async Task getfile()
-        {
+        {   // کلاس binaryreader یک کلاس برای خواندن بایت های فایل هنگام ارسال توسط کلاینت است
             BinaryReader reader = new BinaryReader(stream);
             int file = reader.ReadInt32();
-            fileN = reader.ReadBytes(file);
-            string filename = Encoding.UTF8.GetString(fileN);
+            string filename = Encoding.UTF8.GetString(fileN = reader.ReadBytes(file));
             long file2 = reader.ReadInt64();
             string p = Directory.GetCurrentDirectory();
             string Tpath = Path.Combine(p,filename);

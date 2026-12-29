@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using MobileServer.ViewModels;
 using MobileServer.Views;
 using MobileServer.Network;
+using System.Threading.Tasks;
 
 namespace MobileServer;
 
@@ -24,9 +25,13 @@ public partial class App : Application
             };
         }
         ServerHost ser = new ServerHost();
-        ser.startserver();
+        _ = ser.MethodManager();
         base.OnFrameworkInitializationCompleted();
 
+    }
+    public async Task RunServerHost()
+    {
+        
     }
 
 }
