@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MobileServer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5bcbf97e12696e594ffbfb96973fe6ba7fde73c7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a3392cd922ef698af2a9eb3ccb98a2d9c26d1d8f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MobileServer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MobileServer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

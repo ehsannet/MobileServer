@@ -2,13 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using MobileServer.Services;
 using System.Net.Sockets;
 using System.Net;
 using Avalonia.Remote.Protocol.Designer;
 using System.Text;
+using System.IO;
+using Tmds.DBus.Protocol;
+using System.Runtime.Serialization;
+using Avalonia.Media;
+using Avalonia.Controls.Embedding.Offscreen;
+using MobileServer.Models;
 
 namespace MobileServer.Network
 {
@@ -21,6 +25,7 @@ namespace MobileServer.Network
        public TcpListener ip;
        public bool testsoket;
        public int get;
+       public byte[]? fileN;
 
        public ServerHost()
         {
@@ -28,16 +33,17 @@ namespace MobileServer.Network
             System.Console.WriteLine("starting server!");
             ip.Start();
             System.Console.WriteLine("waiting for client!");
-            client =  ip.AcceptTcpClient();
+            client = ip.AcceptTcpClient();
             stream = client.GetStream();
             System.Console.WriteLine("connected!");
         }
        public async Task startserver()
         {
+            getfile();
             testsoket = true;
-            Task reader = Task.Run(readdata);
-            Task writer = Task.Run(writedata);
-            await Task.WhenAny(reader,writer);
+           // Task reader = Task.Run(readdata);
+           // Task writer = Task.Run(writedata);
+           // await Task.WhenAny(reader,writer);
         }
         public void writedata()
         {
@@ -65,6 +71,25 @@ namespace MobileServer.Network
             ip.Stop();
             testsoket = false;
             System.Console.WriteLine("server is closed");
+        }
+        public async Task getfile()
+        {
+            BinaryReader reader = new BinaryReader(stream);
+            int file = reader.ReadInt32();
+            fileN = reader.ReadBytes(file);
+            string filename = Encoding.UTF8.GetString(fileN);
+            long file2 = reader.ReadInt64();
+            string p = Directory.GetCurrentDirectory();
+            string Tpath = Path.Combine(p,filename);
+            var orginalfile = new FileInfo(Tpath);
+            using var of = orginalfile.Create();
+            for (long i = file2; i >= 0; i--)
+            {
+                int mmm = (int)file2 - 2;
+                fileN = reader.ReadBytes(Math.Min(2,mmm));
+                of.Write(fileN,0,fileN.Length);
+            }
+            FileManager.SendFileToOrginalPath(filename,p);
         }
     }
 }
