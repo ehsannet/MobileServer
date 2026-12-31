@@ -10,10 +10,10 @@ namespace MobileServer.Models
     public class FileManager
     {
         
-        public static void SendFileToOrginalPath(string fname,string fpath)
+        public static void SendFileToOriginalPath(string filename,string filepath,long filesize)
         {
-            string tempath = Path.Combine(fpath,fname);
-            string orginalpath = Path.Combine("/home/ehsan/Documents/",fname);
+            string tempath = Path.Combine(filepath,filename);
+            string orginalpath = Path.Combine("/home/ehsan/Documents/",filename);
             File.Move(tempath,orginalpath);
         }
         
