@@ -1,2 +1,2 @@
 # MobileServer
-An app to convert mobile to server
+go to branch MC not main
