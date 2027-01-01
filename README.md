@@ -1,2 +1,2 @@
 # MobileServer
-go to branch MC not main
+go to branch MS not main
